@@ -6,9 +6,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # libtorch
-set(Torch_DIR C:/Users/admin/anaconda3/Lib/site-packages/torch/share/cmake/Torch)
-set(NVTOOLEXT_HOME "${CMAKE_CURRENT_LIST_DIR}/thirdparty/NvToolsExt+cu116")
-unset(ENV{NVTOOLSEXT_PATH})
+set(Torch_DIR C:/Users/kohill/Desktop/workspace/aoi-demo-r/thirdparty/site-packages/Python39/site-packages/torch/share/cmake/Torch)
 find_package(Torch QUIET)
 if(TORCH_FOUND)
   # kineto has exported some fmtlib symbols, which makes some conflicts.
@@ -34,9 +32,5 @@ add_executable(libtorch-example ${SOURCES})
 
 # Link the LibTorch library
 target_link_libraries(libtorch-example "${TORCH_LIBRARIES}")
-target_link_options(libtorch-example PUBLIC "/DELAYLOAD:torch_cuda.dll")
-target_link_options(libtorch-example PUBLIC "/DELAYLOAD:torch_cpu.dll")
-target_link_options(libtorch-example PUBLIC "/DELAYLOAD:c10.dll")
-target_link_options(libtorch-example PUBLIC "/DELAYLOAD:c10_cuda.dll")
 # NO_EXPORT 
 target_compile_definitions(libtorch-example PUBLIC NO_EXPORT)
